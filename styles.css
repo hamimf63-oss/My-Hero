@@ -1,0 +1,409 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #07080d;
+  --color-surface: #141820;
+  --color-fg: #f3efe6;
+  --color-muted: #9c968c;
+  --color-primary: #d6453d;
+  --color-accent: #e4b15a;
+  --color-border: #2a261f;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+}
+
+.game-root {
+  position: fixed;
+  inset: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at center, transparent 40%, #6a1a16 100%);
+  transition: opacity 150ms ease;
+}
+
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+.hud-top {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: start;
+}
+
+.identity,
+.mission,
+.stats,
+.boss,
+.minimap,
+.overlay {
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.identity,
+.mission,
+.stats {
+  padding: 0.75rem 0.9rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--color-accent);
+}
+
+.who,
+.debt,
+.radio,
+.mission-prog,
+.score-label,
+.weak,
+.deck {
+  margin: 0.35rem 0 0;
+  color: var(--color-muted);
+  line-height: 1.45;
+  font-size: 0.92rem;
+}
+
+.meter {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.4rem;
+}
+
+.meter-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.track {
+  display: block;
+  height: 0.45rem;
+  background: #0c0e13;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+.fill-hp {
+  background: var(--color-primary);
+}
+
+.fill-lumen {
+  background: var(--color-accent);
+}
+
+.fill-lumen[data-low="1"] {
+  background: var(--color-primary);
+}
+
+.fill-boss {
+  background: var(--color-primary);
+}
+
+.lamp-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.45rem 0 0;
+  color: var(--color-accent);
+  font-size: 0.9rem;
+}
+
+.mission-title {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lamp-hint[hidden],
+.boss[hidden] {
+  display: none;
+}
+
+.stats {
+  text-align: right;
+  pointer-events: auto;
+}
+
+.clock {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+}
+
+.icon-btn,
+.primary,
+.ghost,
+.touch-actions button {
+  pointer-events: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  min-height: 2.75rem;
+  padding: 0.55rem 0.9rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.icon-btn {
+  margin-top: 0.45rem;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+.boss {
+  pointer-events: none;
+  align-self: center;
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.8rem;
+  min-width: min(24rem, 90vw);
+}
+
+.boss span {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.minimap {
+  position: absolute;
+  right: 1rem;
+  bottom: 4.5rem;
+  width: 8.5rem;
+  height: 8.5rem;
+  border-radius: var(--radius);
+}
+
+.controls-legend {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  margin: 0;
+  max-width: 36rem;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+.touch-layer {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.75rem;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.stick {
+  pointer-events: auto;
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  position: relative;
+  touch-action: none;
+}
+
+.knob {
+  position: absolute;
+  left: 2.6rem;
+  top: 2.6rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.touch-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  width: min(18rem, 58vw);
+}
+
+.touch-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  background: var(--color-surface);
+  color: var(--color-fg);
+  font-size: 0.72rem;
+}
+
+.overlay {
+  position: absolute;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.title-card {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(40rem, calc(100% - 2rem));
+  padding: 1.4rem 1.4rem 1.2rem;
+}
+
+.title-card h1,
+.modal h2 {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 0.95;
+}
+
+.title-card h1 {
+  font-size: clamp(3rem, 10vw, 5.4rem);
+  color: var(--color-fg);
+}
+
+.modal h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.modal {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1.3rem;
+}
+
+.modal p {
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.primary,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.primary {
+  background: var(--color-primary);
+  color: var(--color-fg);
+  border-color: transparent;
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-fg);
+}
+
+@media (max-width: 800px), (pointer: coarse) {
+  .hud-top {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    gap: 0.5rem;
+  }
+
+  .icon-btn {
+    margin-top: 0;
+  }
+
+  .controls-legend {
+    display: none;
+  }
+
+  .minimap {
+    display: none;
+  }
+
+  .touch-layer {
+    display: flex;
+  }
+
+  .mission {
+    max-height: 7.5rem;
+    overflow: hidden;
+  }
+
+  .identity .debt,
+  .identity .who {
+    display: none;
+  }
+}

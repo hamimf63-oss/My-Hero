@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Halden: The Gold Hour",
+      "hasCanvas": true,
+      "bodyTextLen": 508,
+      "bodyTextHash": "6d26c7dfe2c0743d2c29235176536fa6787c707fd7f4a92fa95cade60f55ecdc",
+      "bodyTextPrefix": "HALDEN WARD · 2:07 A.M. THE GOLD HOUR Aurel Kane is 24, night sh",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Halden: The Gold Hour",
+      "hasCanvas": true,
+      "bodyTextLen": 508,
+      "bodyTextHash": "6d26c7dfe2c0743d2c29235176536fa6787c707fd7f4a92fa95cade60f55ecdc",
+      "bodyTextPrefix": "HALDEN WARD · 2:07 A.M. THE GOLD HOUR Aurel Kane is 24, night sh",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
